@@ -10,6 +10,12 @@ of the framework repository (`python3 perf/run.py`); the DI comparison from
 [`ligero-examples`](https://github.com/ligero-framework/ligero-examples). Absolute numbers depend on your hardware — the point is the
 **shape** of the differences, and that you can re-run them yourself.
 
+import BenchmarkRace from '@site/src/components/BenchmarkRace';
+
+## See it race
+
+<BenchmarkRace />
+
 ## Framework comparison (same app, eight setups)
 
 The same products CRUD app (`GET /products`, `GET /products/{id}`,

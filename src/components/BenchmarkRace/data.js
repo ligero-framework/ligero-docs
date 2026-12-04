@@ -35,9 +35,12 @@ export const MODES = {
     value: (row, p) => `${Math.round(row[3] * p)} ms`,
   },
   throughput: {
-    label: 'Throughput race',
-    note: 'Time to serve 500,000 requests at the measured overall rate, in real time.',
-    seconds: (row) => 500000 / row[2],
-    value: (row, p) => `${Math.round(row[2]).toLocaleString('en-US')} req/s · ${((500000 / row[2]) * p).toFixed(1)} s`,
+    label: 'Requests per second',
+    note: 'Each ball is 5,000 requests. Six seconds at each measured overall rate, in real time.',
+    seconds: () => 6,
+    value: (row, p) =>
+      `${Math.round(row[2]).toLocaleString('en-US')} req/s · ${Math.round(row[2] * 6 * p).toLocaleString('en-US')} served`,
   },
 };
+
+export const REQUESTS_PER_BALL = 5000;

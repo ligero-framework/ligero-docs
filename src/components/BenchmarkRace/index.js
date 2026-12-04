@@ -16,7 +16,7 @@ export default function BenchmarkRace() {
     import('./scene')
       .then(({createRace}) => {
         if (cancelled) return;
-        race.current = createRace(host.current, rows, rows.map(MODES[mode].seconds), (progress) =>
+        race.current = createRace(host.current, mode, rows, rows.map(MODES[mode].seconds), (progress) =>
           progress.forEach((p, i) => {
             if (values.current[i]) values.current[i].textContent = MODES[mode].value(rows[i], p);
           }),
